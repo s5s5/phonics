@@ -235,36 +235,37 @@ describe("Game", () => {
     expect(showMeaning).toHaveBeenCalled();
   });
 
-  it("advances groups when matching grapheme and word are both selected", async () => {
+  it("advances groups and clears selection when a grapheme and its word match", async () => {
     const user = userEvent.setup();
     render(
       <Game phonicsList={mockPhonics} play={vi.fn()} showMeaning={vi.fn()} />,
     );
 
-    const graphemeCards = screen
-      .getAllByRole("button")
-      .filter((btn) => btn.dataset["testid"]?.startsWith("grapheme-"));
-    await user.click(graphemeCards[0]);
+    await user.click(screen.getByTestId("grapheme-a"));
+    expect(useGameStore.getState().selectedGrapheme).toBe("a");
 
-    const selectedGrapheme = useGameStore.getState().selectedGrapheme;
-    const matchingWord = screen.queryByTestId(
-      `word-${
-        ["apple", "ball", "cat", "dog"].find(() => true)
-      }`,
+    await user.click(screen.getByTestId("word-apple"));
+
+    const state = useGameStore.getState();
+    expect(state.selectedGrapheme).toBeUndefined();
+    expect(state.selectedWord).toBeUndefined();
+    expect(state.graphemeGroupIndex.reduce((a, b) => a + b, 0)).toBe(1);
+    expect(state.wordGroupIndex.reduce((a, b) => a + b, 0)).toBe(1);
+  });
+
+  it("keeps the selection and does not advance when the word does not match", async () => {
+    const user = userEvent.setup();
+    render(
+      <Game phonicsList={mockPhonics} play={vi.fn()} showMeaning={vi.fn()} />,
     );
 
-    const wordCards = screen
-      .getAllByRole("button")
-      .filter(
-        (btn) =>
-          btn.dataset["testid"]?.startsWith("word-") &&
-          btn.dataset["grapheme"] === selectedGrapheme,
-      );
-    if (wordCards.length > 0) {
-      await user.click(wordCards[0]);
-      expect(useGameStore.getState().selectedGrapheme).toBeUndefined();
-    }
+    await user.click(screen.getByTestId("grapheme-a"));
+    await user.click(screen.getByTestId("word-ball"));
 
-    void matchingWord;
+    const state = useGameStore.getState();
+    expect(state.selectedGrapheme).toBe("a");
+    expect(state.selectedWord).toBe("b");
+    expect(state.graphemeGroupIndex).toEqual([0, 0, 0, 0]);
+    expect(state.wordGroupIndex).toEqual([0, 0, 0, 0]);
   });
 });
