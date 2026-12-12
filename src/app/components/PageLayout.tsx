@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+
 import useFirework from "@/app/hooks/useFirework";
 
 type Props = {

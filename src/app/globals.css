@@ -1,10 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Playpen+Sans&family=Rubik+Doodle+Shadow&display=swap");
 @import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 :root {
   --foreground-rgb: 0, 0, 0;
   --background-rgb: 255, 255, 255;

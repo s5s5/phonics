@@ -1,9 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
+import { afterEach,beforeEach, describe, expect, it, vi } from "vitest";
+
 import { Game } from "@/app/components/Game";
-import { useGameStore } from "@/app/store/gameStore";
 import type { Phonics } from "@/app/constants";
+import { useGameStore } from "@/app/store/gameStore";
 
 vi.mock("framer-motion", () => ({
   motion: {

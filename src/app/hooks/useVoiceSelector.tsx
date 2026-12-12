@@ -12,7 +12,7 @@ const useVoiceSelector = (setVoice: (voice: SpeechSynthesisVoice) => void) => {
 
   useEffect(() => {
     if (voices.length > 0 && !isAutoSet) {
-      let index = voices.findIndex(({ name }) =>
+      const index = voices.findIndex(({ name }) =>
         PREFERRED_VOICES.some((voice) => name.toLowerCase().includes(voice)),
       );
 

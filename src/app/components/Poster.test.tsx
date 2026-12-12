@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { vi, describe, it, expect } from "vitest";
+import { describe, expect,it, vi } from "vitest";
+
 import { Poster } from "@/app/components/Poster";
 import type { Phonics } from "@/app/constants";
 

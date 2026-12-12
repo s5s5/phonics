@@ -1,5 +1,5 @@
 import { renderHook } from "@testing-library/react";
-import { vi, describe, it, expect, beforeEach } from "vitest";
+import { beforeEach,describe, expect, it, vi } from "vitest";
 
 const mockFirework = vi.fn();
 vi.mock("mouse-firework", () => ({ default: mockFirework }));

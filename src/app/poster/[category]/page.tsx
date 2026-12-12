@@ -4,9 +4,9 @@ import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import { use } from "react";
 
+import { PageLayout } from "@/app/components/PageLayout";
 import { PHONICS_LIST } from "@/app/constants";
 import { SLUG_TO_CATEGORY } from "@/app/constants/categorySlug";
-import { PageLayout } from "@/app/components/PageLayout";
 import useHowler from "@/app/hooks/useHowler";
 import useMeaning from "@/app/hooks/useMeaning";
 

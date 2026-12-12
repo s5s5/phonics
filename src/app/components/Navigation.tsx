@@ -1,7 +1,7 @@
 "use client";
 
-import { memo } from "react";
 import { useRouter } from "next/navigation";
+import { memo } from "react";
 
 import { CATEGORY_TO_SLUG } from "@/app/constants/categorySlug";
 

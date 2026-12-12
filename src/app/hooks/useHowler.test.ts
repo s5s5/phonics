@@ -1,5 +1,6 @@
-import { renderHook, act } from "@testing-library/react";
-import { vi, describe, it, expect, beforeEach } from "vitest";
+import { act,renderHook } from "@testing-library/react";
+import { beforeEach,describe, expect, it, vi } from "vitest";
+
 import useHowler from "@/app/hooks/useHowler";
 
 // These are initialized inside vi.mock and accessed via the getter below.

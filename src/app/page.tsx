@@ -2,8 +2,8 @@
 
 import dynamic from "next/dynamic";
 
-import { PHONICS_LIST } from "@/app/constants";
 import { PageLayout } from "@/app/components/PageLayout";
+import { PHONICS_LIST } from "@/app/constants";
 import useHowler from "@/app/hooks/useHowler";
 import useMeaning from "@/app/hooks/useMeaning";
 

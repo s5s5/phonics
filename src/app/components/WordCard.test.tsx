@@ -1,6 +1,7 @@
-import { render, screen, fireEvent, act } from "@testing-library/react";
+import { act,fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { vi, describe, it, expect, beforeEach } from "vitest";
+import { beforeEach,describe, expect, it, vi } from "vitest";
+
 import { WordCard } from "@/app/components/WordCard";
 import useVoiceSelector from "@/app/hooks/useVoiceSelector";
 

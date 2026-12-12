@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
-import { vi, describe, it, expect } from "vitest";
+import { describe, expect,it, vi } from "vitest";
+
 import { PageLayout } from "@/app/components/PageLayout";
 
 vi.mock("@/app/hooks/useFirework", () => ({ default: vi.fn() }));

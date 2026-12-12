@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
-import { vi, describe, it, expect } from "vitest";
+import { describe, expect,it, vi } from "vitest";
+
 import { GraphemeWithWords } from "@/app/components/GraphemeWithWords";
 
 vi.mock("@/app/components/GraphemeCard", () => ({
