@@ -35,12 +35,10 @@ const Game = ({ phonicsList, play, showMeaning }: GameProps) => {
   const { wordGroups, graphemeGroups } = useMemo(() => {
     const wordList: WordCardProps[] = [];
     const graphemeList: GraphemeCardProps[] = [];
-    const list = [...phonicsList];
-    list
-      .sort(() => 0.5 - Math.random())
+    shuffled(phonicsList)
       .slice(0, PHONICS_DISPLAY_LIMIT)
       .map(({ phoneme, grapheme, pronunciation, tips, words }) => {
-        const word = words[Math.floor(Math.random() * words.length)];
+        const word = pickRandom(words);
         wordList.push({
           grapheme,
           word: word.word,
@@ -224,6 +222,14 @@ const Game = ({ phonicsList, play, showMeaning }: GameProps) => {
     </>
   );
 };
+
+// Randomness lives in module-level helpers; the deal is regenerated only when
+// `resetCount` changes (see useMemo above).
+const shuffled = <T,>(list: T[]): T[] =>
+  [...list].sort(() => 0.5 - Math.random());
+
+const pickRandom = <T,>(list: T[]): T =>
+  list[Math.floor(Math.random() * list.length)];
 
 // Fisher-Yates shuffle for uniform distribution
 const shuffle = () => {

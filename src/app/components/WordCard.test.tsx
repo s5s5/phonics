@@ -16,7 +16,11 @@ vi.mock("next/image", () => ({
     alt: string;
     onError?: React.ReactEventHandler<HTMLImageElement>;
     [key: string]: unknown;
-  }) => <img src={src} alt={alt} onError={onError} {...(props as object)} />,
+  }) => (
+    // The mock stands in for next/image, so a plain <img> is intended
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={alt} onError={onError} {...(props as object)} />
+  ),
 }));
 
 vi.mock("@/app/hooks/useVoiceSelector", () => ({

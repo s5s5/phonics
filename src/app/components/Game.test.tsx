@@ -10,6 +10,8 @@ vi.mock("framer-motion", () => ({
   motion: {
     div: ({
       children,
+      // Strip `animate` so it is not forwarded to the DOM
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       animate,
       ...props
     }: React.HTMLAttributes<HTMLDivElement> & { animate?: unknown }) => (

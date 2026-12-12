@@ -61,6 +61,30 @@ describe("useVoiceSelector", () => {
     expect(setVoice).toHaveBeenCalledWith(voices[0]);
   });
 
+  it("selects a voice once voiceschanged fires after an empty first read", () => {
+    const listeners: Record<string, () => void> = {};
+    const voices = [makeVoice("Alex"), makeVoice("Samantha")];
+    mockGetVoices.mockReturnValue([]);
+    Object.defineProperty(window, "speechSynthesis", {
+      value: {
+        getVoices: mockGetVoices,
+        addEventListener: (type: string, fn: () => void) => {
+          listeners[type] = fn;
+        },
+        removeEventListener: vi.fn(),
+      },
+      writable: true,
+      configurable: true,
+    });
+    const setVoice = vi.fn();
+    renderHook(() => useVoiceSelector(setVoice));
+    expect(setVoice).not.toHaveBeenCalled();
+
+    mockGetVoices.mockReturnValue(voices);
+    listeners.voiceschanged();
+    expect(setVoice).toHaveBeenCalledWith(voices[1]);
+  });
+
   it("does not call setVoice a second time on rerender", () => {
     const voices = [makeVoice("Samantha")];
     mockGetVoices.mockReturnValue(voices);

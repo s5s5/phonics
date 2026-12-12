@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 const WIDTH = 375;
 const HEIGHT = 448;
@@ -28,19 +28,21 @@ const Line = ({
   const strokeWidth =
     completedCount > previousCompletedCount ? [8, 3, 10] : [3, 8, 3];
 
-  useEffect(() => {
-    if (from !== undefined) {
-      setFromNumber(from);
-    }
-    if (to !== undefined) {
-      setToNumber(to);
-    }
-  }, [from, to]);
+  // Keep the last defined from/to (derived state, adjusted during render)
+  if (from !== undefined && from !== fromNumber) {
+    setFromNumber(from);
+  }
+  if (to !== undefined && to !== toNumber) {
+    setToNumber(to);
+  }
 
   useEffect(() => {
     if (completedCount === previousCompletedCount) {
       return;
     }
+    // Intentionally lag one render behind so stroke flips for a single frame
+    // after a completion; setting it during render would skip that frame.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPreviousCompletedCount(completedCount);
   }, [completedCount, previousCompletedCount]);
 
