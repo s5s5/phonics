@@ -1,3 +1,6 @@
+// Splits a word around its grapheme so the grapheme can be highlighted.
+// A split grapheme such as "a_e" ("_" = any single letter) matches "cake" and
+// yields: "c", "a"*, "k", "e"*, "" (* = highlighted).
 export const splitWord = (
   word: string,
   grapheme: string,

@@ -32,6 +32,9 @@ const Game = ({ phonicsList, play, showMeaning }: GameProps) => {
     reset,
   } = useGameStore();
 
+  // Deal 16 random phonics into 4 columns of grapheme cards and word cards.
+  // Grapheme and word cards are distributed independently, so a pair usually
+  // sits in different rows. Re-dealt only when resetCount changes.
   const { wordGroups, graphemeGroups } = useMemo(() => {
     const wordList: WordCardProps[] = [];
     const graphemeList: GraphemeCardProps[] = [];
@@ -91,8 +94,10 @@ const Game = ({ phonicsList, play, showMeaning }: GameProps) => {
     });
 
     return { wordGroups, graphemeGroups };
+    // Deliberately omit play/showMeaning/select*: adding them would re-deal the
+    // cards whenever those callbacks change identity.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resetCount]); // do not add `play`, `showMeaning`, `selectWord`, `selectGrapheme`
+  }, [resetCount]);
 
   const graphemeList = useMemo(
     () => graphemeGroups.map((list, index) => list[graphemeGroupIndex[index]]),
@@ -223,15 +228,14 @@ const Game = ({ phonicsList, play, showMeaning }: GameProps) => {
   );
 };
 
-// Randomness lives in module-level helpers; the deal is regenerated only when
-// `resetCount` changes (see useMemo above).
+// Module-level so the render-purity lint rule accepts the randomness.
 const shuffled = <T,>(list: T[]): T[] =>
   [...list].sort(() => 0.5 - Math.random());
 
 const pickRandom = <T,>(list: T[]): T =>
   list[Math.floor(Math.random() * list.length)];
 
-// Fisher-Yates shuffle for uniform distribution
+// Fisher-Yates shuffle of the 4 column indices
 const shuffle = () => {
   const arr = [0, 1, 2, 3];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -241,6 +245,7 @@ const shuffle = () => {
   return arr;
 };
 
+// Assigns each card a column: every block of 4 cards is spread one per column.
 const distribute = (list: WordCardProps[] | GraphemeCardProps[]) => {
   return Array(Math.ceil(list.length / 4))
     .fill(0)

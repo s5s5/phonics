@@ -3,8 +3,7 @@ import { beforeEach,describe, expect, it, vi } from "vitest";
 
 import useHowler from "@/app/hooks/useHowler";
 
-// These are initialized inside vi.mock and accessed via the getter below.
-// All vi.fn() calls are inside the factory so hoisting is not an issue.
+// vi.mock is hoisted, so every vi.fn() must be created inside the factory.
 vi.mock("howler", () => {
   const mockPlay = vi.fn();
   const mockStop = vi.fn();
@@ -16,7 +15,7 @@ vi.mock("howler", () => {
     this.unload = mockUnload;
   });
 
-  // Stash the per-instance mocks on the constructor for test access
+  // Shared across instances; exposed on the constructor for assertions
   (MockHowl as unknown as Record<string, unknown>).__play = mockPlay;
   (MockHowl as unknown as Record<string, unknown>).__stop = mockStop;
   (MockHowl as unknown as Record<string, unknown>).__unload = mockUnload;
@@ -24,7 +23,6 @@ vi.mock("howler", () => {
   return { Howl: MockHowl };
 });
 
-// Dynamic import so we get the mocked version after vi.mock runs
 async function getHowlMock() {
   const { Howl } = await import("howler");
   return Howl as unknown as ReturnType<typeof vi.fn> & {

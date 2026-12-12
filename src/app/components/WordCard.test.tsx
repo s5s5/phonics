@@ -114,7 +114,6 @@ describe("WordCard", () => {
     const img = screen.getByAltText("rain");
     fireEvent.error(img);
     expect(screen.queryByAltText("rain")).toBeNull();
-    // The fallback div shows the word text
     expect(screen.getByText("rain")).toBeInTheDocument();
   });
 
@@ -139,7 +138,6 @@ describe("WordCard", () => {
   });
 
   it("sets utter.voice and utter.rate=0.7 when a voice is available", async () => {
-    // Capture the setVoice callback from the component
     let capturedSetVoice: ((v: SpeechSynthesisVoice) => void) | undefined;
     (useVoiceSelector as ReturnType<typeof vi.fn>).mockImplementationOnce(
       (setVoice: (v: SpeechSynthesisVoice) => void) => {
@@ -155,7 +153,6 @@ describe("WordCard", () => {
     const user = userEvent.setup();
     render(<WordCard word="rain" grapheme="ai" onClick={vi.fn()} />);
 
-    // Trigger voice selection via the captured setter
     const mockVoice = { name: "Test Voice" } as SpeechSynthesisVoice;
     act(() => {
       capturedSetVoice!(mockVoice);

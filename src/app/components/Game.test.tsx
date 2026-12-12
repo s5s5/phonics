@@ -94,7 +94,7 @@ const initialState = {
   resetCount: 0,
 };
 
-// 4 phonics items — with Math.random=0, each distributed one-per-group (totalCount=4)
+// 4 items; with Math.random mocked to 0 each lands in its own column (totalCount=4)
 const mockPhonics: Phonics[] = [
   {
     phoneme: "æ",
@@ -143,7 +143,6 @@ describe("Game", () => {
     render(
       <Game phonicsList={mockPhonics} play={vi.fn()} showMeaning={vi.fn()} />,
     );
-    // With Math.random=0, all 4 grapheme items are visible (one per column)
     const graphemeCards = screen
       .getAllByRole("button")
       .filter((btn) => btn.dataset["testid"]?.startsWith("grapheme-"));
@@ -168,8 +167,7 @@ describe("Game", () => {
   });
 
   it("shows Congratulations when all pairs are matched", () => {
-    // With Math.random=0 and 4 items: each group has 1 item → totalCount=4
-    // Setting graphemeGroupIndex=[1,1,1,1] gives completedCount=4=totalCount
+    // 4 columns of 1 card each: indices [1,1,1,1] => completedCount === totalCount
     useGameStore.setState({ graphemeGroupIndex: [1, 1, 1, 1] }, false);
     render(
       <Game phonicsList={mockPhonics} play={vi.fn()} showMeaning={vi.fn()} />,
@@ -243,7 +241,6 @@ describe("Game", () => {
       <Game phonicsList={mockPhonics} play={vi.fn()} showMeaning={vi.fn()} />,
     );
 
-    // Click a grapheme card first, then click the matching word card
     const graphemeCards = screen
       .getAllByRole("button")
       .filter((btn) => btn.dataset["testid"]?.startsWith("grapheme-"));
@@ -252,12 +249,10 @@ describe("Game", () => {
     const selectedGrapheme = useGameStore.getState().selectedGrapheme;
     const matchingWord = screen.queryByTestId(
       `word-${
-        // find a word card that matches the selected grapheme
         ["apple", "ball", "cat", "dog"].find(() => true)
       }`,
     );
 
-    // Find a word card with matching grapheme attribute
     const wordCards = screen
       .getAllByRole("button")
       .filter(
@@ -267,7 +262,6 @@ describe("Game", () => {
       );
     if (wordCards.length > 0) {
       await user.click(wordCards[0]);
-      // After a match, selected state should be cleared
       expect(useGameStore.getState().selectedGrapheme).toBeUndefined();
     }
 

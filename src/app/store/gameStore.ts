@@ -1,19 +1,24 @@
 import { create } from "zustand";
 
+// Cards are dealt into 4 columns ("groups"). Each column shows one card at a
+// time, and the *GroupIndex arrays track which card each column is on.
 interface GameState {
+  // Both are the grapheme string; a match is selectedWord === selectedGrapheme
   selectedWord?: string;
   selectedGrapheme?: string;
   selectedWordGroup?: number;
   selectedGraphemeGroup?: number;
   wordGroupIndex: number[];
   graphemeGroupIndex: number[];
+  // Bumped by reset() so Game re-deals its cards
   resetCount: number;
 }
 
 interface GameStore extends GameState {
   selectWord: (grapheme: string, group: number) => void;
   selectGrapheme: (grapheme: string, group: number) => void;
-  /** Advance matched column indices and clear selection. */
+  // Moves the matched columns to their next card (capped at each column's
+  // length) and clears the selection. Arguments are the column lengths.
   advanceGroups: (
     wordGroupMaxes: number[],
     graphemeGroupMaxes: number[],

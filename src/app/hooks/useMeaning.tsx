@@ -81,6 +81,7 @@ const useMeaning = () => {
     );
   }, [meaningMain, pronunciationMain, show, wordMain]);
 
+  // Hide END_TIME ms after the latest showMeaning call (timer restarts on each)
   useEffect(() => {
     if (!show) return;
     const id = window.setTimeout(() => setShow(false), END_TIME);

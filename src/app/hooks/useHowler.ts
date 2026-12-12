@@ -8,8 +8,8 @@ const useHowler = () => {
   const play = useCallback(
     (newPhoneme: string) => {
       if (!newPhoneme) return;
+      // New phoneme: load and autoplay it. Same phoneme: replay from the start.
       if (newPhoneme !== phoneme) {
-        // Unload previous sound before creating a new one
         sound?.stop();
         sound?.unload();
         const newSound = new Howl({

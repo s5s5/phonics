@@ -17,7 +17,6 @@ describe("GraphemeCard", () => {
 
   it("wraps pronunciation in slashes", () => {
     render(<GraphemeCard grapheme="ai" pronunciation="eɪ" onClick={vi.fn()} />);
-    // The pronunciation div renders as /eɪ/
     const pronunciationDiv = screen.getByText(/\/eɪ\//);
     expect(pronunciationDiv).toBeInTheDocument();
   });

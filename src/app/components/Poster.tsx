@@ -61,8 +61,10 @@ const Poster = ({
           </div>
         );
       });
+    // Deliberately omit play/showMeaning/phonicsList: rebuild only when the
+    // category changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [navigationType]); // do not add `play`, `showMeaning`
+  }, [navigationType]);
 
   return (
     <>
